@@ -4,23 +4,47 @@
     "ERC721QStrict": {
       "address": "0x87eC8aBB1C2c56898E36Aa6e1b650fB5fF707615",
       "runtimeHash": "0x4047a2611182dd4f5e8f9b9f46b0863e8107740332a4fa05cb11fb959ed79da2",
-      "transaction": "0x1e5373b693a41ee2ce0abfcc8e0643c4043d83898cd25ea48ae6d43f3829aef6"
+      "transaction": "0x1e5373b693a41ee2ce0abfcc8e0643c4043d83898cd25ea48ae6d43f3829aef6",
+      "sourceVerification": {
+        "status": "pending",
+        "note": "Current reference source differs from the stock-order deployment build."
+      }
     },
     "UnifiedVaultFactory": {
       "address": "0x69E2a52cF29365270ba34eC51b938Bd768A9602e",
-      "runtimeHash": "0x438e899726b71ddda4f1474b50864cc0c04c51b971a1609290444d2a64660b09"
+      "runtimeHash": "0x438e899726b71ddda4f1474b50864cc0c04c51b971a1609290444d2a64660b09",
+      "sourceVerification": {
+        "status": "exact-match",
+        "registry": "Sourcify",
+        "url": "https://repo.sourcify.dev/8453/0x69E2a52cF29365270ba34eC51b938Bd768A9602e"
+      }
     },
     "NativeVaultSwapFactory": {
       "address": "0xdD33A9E149FD096032531A41F6cFc4622ce7b3cb",
-      "runtimeHash": "0x8f871de3f74b4e900ff5b30b4a1bc3427837d30f09f817ebc49d5b109cccec51"
+      "runtimeHash": "0x8f871de3f74b4e900ff5b30b4a1bc3427837d30f09f817ebc49d5b109cccec51",
+      "sourceVerification": {
+        "status": "exact-match",
+        "registry": "Sourcify",
+        "url": "https://repo.sourcify.dev/8453/0xdD33A9E149FD096032531A41F6cFc4622ce7b3cb"
+      }
     },
     "GatorCollectionValidator": {
       "address": "0x0C7E9A2DEE7c264F4BF388d5c1a21834f4393C8a",
       "runtimeHash": "0xa37d4d1ffcbdcc2daef95de5b3ca02f4679504ba2b3834788151c39389a813d9",
-      "transaction": "0xbfe272059ab23d4f8235700644014f7b380058dd5ce52ee7ff41bcec5ba93d38"
+      "transaction": "0xbfe272059ab23d4f8235700644014f7b380058dd5ce52ee7ff41bcec5ba93d38",
+      "sourceVerification": {
+        "status": "exact-match",
+        "registry": "Sourcify",
+        "url": "https://repo.sourcify.dev/8453/0x0C7E9A2DEE7c264F4BF388d5c1a21834f4393C8a"
+      }
     },
     "QuantumAccountFactory": {
-      "address": "0xCf0C4f94930eb20D62C847D435525d71356C4A75"
+      "address": "0xCf0C4f94930eb20D62C847D435525d71356C4A75",
+      "sourceVerification": {
+        "status": "exact-match",
+        "registry": "Sourcify",
+        "url": "https://repo.sourcify.dev/8453/0xCf0C4f94930eb20D62C847D435525d71356C4A75"
+      }
     }
   }
 }
