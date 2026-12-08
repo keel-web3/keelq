@@ -29,6 +29,8 @@
       }
     },
     "GatorCollectionValidator": {
+      "displayName": "ERC-721C Transfer Validator (TokenGators pilot)",
+      "scope": "TokenGators pilot collection",
       "address": "0x0C7E9A2DEE7c264F4BF388d5c1a21834f4393C8a",
       "runtimeHash": "0xa37d4d1ffcbdcc2daef95de5b3ca02f4679504ba2b3834788151c39389a813d9",
       "transaction": "0xbfe272059ab23d4f8235700644014f7b380058dd5ce52ee7ff41bcec5ba93d38",

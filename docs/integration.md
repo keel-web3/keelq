@@ -14,10 +14,12 @@ This draft describes the KeelQ Base mainnet pilot (chain ID 8453). ERC-721 Quant
 | Path | Reference | Integration surface |
 | --- | --- | --- |
 | Wallet-held ERC-721Q | ERC721QStrict | `approvalDigest`, `grantOperator`, `marketplaceDigest`, and `sealMarketplaceOrder`. Read the active collection policy. |
-| Wallet-held ERC-721C | GatorCollectionValidator | A collection-specific transfer validator. Check that it is installed and preserve royalty and operator constraints. |
+| Wallet-held ERC-721C | Collection transfer validator | Eligibility depends on the collection’s active validator and transfer hook. Preserve its royalty and operator constraints. |
 | Vault custody | UnifiedVaultFactory, MarketplaceCustody | `predictVault`, `actionDigest`, and `sealMarketplaceOrder`. Verify contract signatures with [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271). |
 | Vault swaps | NativeVaultSwap | `swapDigest` binds trade terms and quote. A separate funding proof authorizes the vault debit. Settlement sends output back to the vault. |
 | Wallet-held ERC-20Q | ERC20Q | Check the deployed token’s proof-bearing authorization and transfer methods before enabling the flow. |
+
+TokenGators was the Base ERC-721C test collection. Its deployed validator is listed in the [Base deployment manifest](deployments.json) under its original Solidity name for source verification. Check the hook and policy of each additional ERC-721C collection before enabling it.
 
 ## Marketplace settlement
 
