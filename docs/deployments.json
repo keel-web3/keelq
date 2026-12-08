@@ -45,6 +45,16 @@
         "registry": "Sourcify",
         "url": "https://repo.sourcify.dev/8453/0xCf0C4f94930eb20D62C847D435525d71356C4A75"
       }
+    },
+    "ERC721QStrictRestrictedPilot": {
+      "address": "0x82658F46e03794CC507A8F0d54dD313Ab4C5A313",
+      "transaction": "0xdacadc31359338fee8bd709a337d11f46143285abe3c0b0b3470b17940931592",
+      "source": "contracts/verified-snapshots/erc721q-strict/ERC721QStrict.sol",
+      "sourceVerification": {
+        "status": "exact-match",
+        "registry": "Sourcify",
+        "url": "https://repo.sourcify.dev/8453/0x82658F46e03794CC507A8F0d54dD313Ab4C5A313"
+      }
     }
   }
 }
