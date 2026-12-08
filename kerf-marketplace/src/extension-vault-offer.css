@@ -1,0 +1,84 @@
+:host {
+  all: initial;
+  color-scheme: light dark;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: min(352px, calc(100vw - 32px));
+  z-index: 2147483645;
+  font: 14px/1.4 var(--veneer-font-body, system-ui);
+  color: var(--veneer-color-text, CanvasText);
+}
+.vault-offer {
+  box-sizing: border-box;
+  background: var(--veneer-color-surface, Canvas);
+  border: 1px solid var(--veneer-color-border, GrayText);
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  gap: 6px;
+  box-shadow: 0 8px 24px #0003;
+}
+.vault-offer h1, .vault-offer p { margin: 0; }
+.vault-offer h1 { font-size: 1.15rem; }
+.brand { display: flex; align-items: center; gap: 7px; font-size: .8rem; font-weight: 700; }
+.address, output { color: var(--veneer-color-text-subtle); font-size: .8rem; }
+output:empty { display: none; }
+.actions { display: flex; justify-content: end; gap: 6px; margin-top: 4px; }
+
+:host([data-inline]) {
+  position: static;
+  z-index: auto;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  width: auto;
+  margin: 0 8px 0 0;
+  color: inherit;
+  font: inherit;
+}
+.keelq-holdings-control { display: inline-flex; align-items: center; gap: 6px; }
+.keelq-holdings-control > button {
+  min-height: 32px;
+  padding: 0 12px;
+  white-space: nowrap;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.keelq-holdings-control > button:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.keelq-holdings-control > button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.keelq-holdings-control > button:disabled { opacity: .6; cursor: wait; }
+#keelq-holdings-popover {
+  position: fixed;
+  inset: var(--vault-top) auto auto var(--vault-left);
+  box-sizing: border-box;
+  width: min(332px, calc(100vw - 24px));
+  max-height: calc(100dvh - var(--vault-top) - 12px);
+  overflow: auto;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--veneer-color-surface, Canvas);
+}
+#keelq-holdings-popover .vault-offer { box-shadow: none; }
+.vault-holdings { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.vault-holdings ul { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; padding: 0; margin: 0; }
+.vault-holdings a { color: inherit; text-underline-offset: .18em; }
+
+:host([data-inline="swap"]) { margin: 0 4px; }
+.vault-swap-preferences { display: grid; gap: 8px; }
+.vault-offer a { color: inherit; text-underline-offset: .18em; }
+
+.vault-address-row { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }

@@ -1,0 +1,1 @@
+{"name":"@keelq/contracts","private":true,"type":"module","scripts":{"check":"node check.mjs"},"devDependencies":{"@openzeppelin/contracts":"5.7.0","solady":"0.1.27","solc":"0.8.34"}}

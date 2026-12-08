@@ -1,0 +1,82 @@
+:root {
+  font: 16px/1.5 var(--veneer-font-body, system-ui);
+  color: var(--veneer-color-text);
+  background: var(--veneer-color-scrim);
+  color-scheme: light dark;
+}
+body { margin: 0 }
+[hidden] { display: none !important }
+main {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  box-sizing: border-box;
+}
+.review-card {
+  box-sizing: border-box;
+  width: min(100%, 424px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  min-width: 0;
+  padding: 20px;
+  color: var(--veneer-color-text);
+}
+.review-header, .review-actions, .file-row {
+  display: flex;
+  align-items: center;
+  gap: var(--veneer-space-related);
+}
+.review-header { margin-bottom: 12px; font-size: .875rem }
+.review-header button { margin-inline-start: auto }
+.review-actions { justify-content: flex-end; flex-wrap: wrap }
+h1#title { margin: 0 0 14px; font-size: 1.375rem; line-height: 1.22 }
+h2#keyTitle { margin: 0; font-size: 1rem; line-height: 1.35 }
+.review-summary {
+  padding: 12px;
+  background: var(--veneer-color-surface-subtle);
+  border: 1px solid var(--veneer-color-border);
+  border-radius: var(--veneer-radius-md, 6px);
+  font-size: .875rem;
+}
+.review-summary p, #wallet-next, #status { margin: 0 }
+#owner, #wallet-next, #status, #storageNote, #confirmRemoval, #backup-name {
+  color: var(--veneer-color-text-subtle);
+  font-size: .8125rem;
+}
+#scope, #terms { list-style: none; padding: 0; margin: 6px 0 0 }
+#scope:empty, #terms:empty, #status:empty { display: none }
+#terms, #identities { overflow-wrap: anywhere }
+#swap-destination {
+  display: grid;
+  gap: var(--veneer-space-tight, 6px);
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--veneer-color-border);
+  border-radius: var(--veneer-radius-md, 6px);
+  font-size: .875rem;
+}
+#swap-destination legend { font-weight: 600; padding-inline: 4px; }
+#swap-destination [data-scope="checkbox"] { margin-top: 6px; }
+#identities { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 4px 8px; margin: 8px 0 0 }
+#identities dd { margin: 0 }
+#identities dt { color: var(--veneer-color-text-subtle) }
+#details { margin-top: 8px }
+summary { cursor: pointer; font-size: .8125rem; font-weight: 600 }
+summary::after { content: "›"; margin-inline-start: .45em; display: inline-block }
+details[open] > summary::after { transform: rotate(90deg) }
+summary:focus-visible { outline: 2px solid var(--veneer-color-accent-solid); outline-offset: 3px }
+#key { display: grid; gap: 8px; margin-top: 16px }
+#passkey-actions { display: grid; gap: 8px }
+#recovery, #stored { border-top: 1px solid var(--veneer-color-border); padding-top: 8px }
+.recovery-fields { display: grid; gap: 10px; margin-top: 8px }
+.file-row button { flex: none }
+#backup-name { min-width: 0; overflow-wrap: anywhere }
+#generated-key { display: block; overflow-wrap: anywhere; user-select: all; font-family: monospace }
+#recovery-kit { margin-top: 8px; }
+#recovery-kit-code { display: block; overflow-wrap: anywhere; user-select: all; font-family: monospace; }
+#generated-note { margin: 6px 0 }
+.saved-passkeys { list-style: none; margin: 8px 0; padding: 0 }
+.saved-passkeys li { display: flex; align-items: center; gap: 6px; margin: 4px 0; font-size: .8125rem }
+.saved-passkeys li span { margin-inline-end: auto }
+#status { margin-top: 12px; overflow-wrap: anywhere }

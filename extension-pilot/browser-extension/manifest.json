@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "KeelQ for OpenSea and Uniswap",
+  "version": "0.6.32",
+  "description": "Review post-quantum authorizations with your existing wallet on OpenSea and Uniswap.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["http://localhost/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "KeelQ settings", "default_popup": "popup.html"},
+  "content_scripts": [
+    {"matches":["https://opensea.io/*","https://app.uniswap.org/*"],"js":["provider-discovery.js","native-swap.js"],"world":"MAIN","run_at":"document_start"},
+    {"matches":["https://opensea.io/*"],"js":["wallet.js","vault-automation.js"],"world":"MAIN","run_at":"document_start"},
+    {"matches":["https://app.uniswap.org/*"],"js":["uniswap.js"],"world":"MAIN","run_at":"document_start"},
+    {"matches":["https://opensea.io/*","https://app.uniswap.org/*"],"js":["settings-wallet.js"],"world":"MAIN","run_at":"document_start"},
+    {"matches":["https://opensea.io/*","https://app.uniswap.org/*"],"js":["bridge.js"],"run_at":"document_start"}
+  ],
+  "web_accessible_resources":[{"resources":["review.html","vault-offer.js","vault-offer.css","toaster-wait.gif","toaster-done.gif","toaster-still.gif"],"matches":["https://opensea.io/*","https://app.uniswap.org/*"]}],
+  "icons":{"16":"icon-16.png","32":"icon-32.png","48":"icon-48.png","128":"icon-128.png"}
+}

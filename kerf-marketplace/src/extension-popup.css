@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light dark;
+  font: 14px/1.45 var(--veneer-font-body, system-ui);
+  color: var(--veneer-color-text);
+  background: var(--veneer-color-surface);
+}
+body { margin: 0; width: 348px; }
+.toolbar { display: grid; gap: 12px; padding: 16px; }
+.toolbar header { display: flex; align-items: center; gap: 8px; }
+.toolbar h1, .toolbar p { margin: 0; }
+.toolbar h1 { font-size: 1.25rem; line-height: 1.2; }
+.toolbar-header-actions { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+.toolbar h2 { font-size: 1rem; margin: 0; }
+.toolbar-context { display: grid; gap: 10px; padding: 12px; }
+.toolbar strong { font-weight: 650; }
+.toolbar p, .toolbar output { font-size: .875rem; color: var(--veneer-color-text-subtle); }
+.toolbar output:empty { display: none; }
+.toolbar nav { display: grid; gap: 7px; grid-template-columns: 1fr 1fr; }
+.toolbar nav button:first-child { grid-column: 1 / -1; }
+.toolbar [data-scope="checkbox"] { margin-top: 2px; }
+
+.toolbar-vault {
+  border-top: 1px solid var(--veneer-color-border);
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+}
+.toolbar-vault .vault-address { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.toolbar-vault-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.toolbar-network { display: grid; gap: 8px; }
