@@ -19,7 +19,7 @@ const errors=(compiled.errors??[]).filter(issue=>issue.severity==='error');
 if(errors.length)throw Error(errors.map(issue=>issue.formattedMessage).join('\n'));
 const vaults = compiled.contracts;
 for (const name of ['MarketplaceCustody','BrowserMarketplaceVault','HashBrowserMarketplaceVault',
-  'UnifiedMarketplaceVault','UnifiedVaultFactory']) {
+  'UnifiedMarketplaceVault','UnifiedVaultFactory','NFTSharingVault']) {
   const result = Object.values(vaults).find(contracts => contracts[name])?.[name];
   const size = result?.evm.deployedBytecode.object.length / 2;
   if (!(size > 0 && size <= 24576)) throw Error(name + ' has invalid deployed size: ' + size);

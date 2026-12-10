@@ -2,7 +2,7 @@
 pragma solidity ^0.8.28;
 
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
-import {MarketplaceCustody} from "../extension-pilot/MarketplaceCustody.sol";
+import {NFTSharingVault} from "../extension-pilot/NFTSharingVault.sol";
 import {Verifier, Market, Registry} from "../extension-pilot/Custody.sol";
 
 contract TestNFT is ERC721 {
@@ -24,7 +24,7 @@ contract UseDelegate {
 }
 
 contract NFTUseTest {
-    MarketplaceCustody private immutable vault;
+    NFTSharingVault private immutable vault;
     TestNFT private immutable nft;
     UseDelegate private immutable friend;
     bytes32 private constant RIGHT = keccak256("keelq.use.access");
@@ -33,7 +33,7 @@ contract NFTUseTest {
     uint256 private constant DEADLINE = type(uint256).max;
 
     constructor() {
-        vault = new MarketplaceCustody(new TestVerifier(), Registry(address(0)), Market(address(0)), address(0));
+        vault = new NFTSharingVault(new TestVerifier(), Registry(address(0)), Market(address(0)), address(0), false);
         nft = new TestNFT();
         friend = new UseDelegate();
         nft.mint(address(vault), TOKEN);
