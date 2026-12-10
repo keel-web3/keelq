@@ -28,3 +28,14 @@ Use the marketplace’s [EIP-712](https://eips.ethereum.org/EIPS/eip-712) order 
 ## Integration tests
 
 Test valid operations, wrong account or chain, altered amounts or recipients, expiry, replay, revocation, cancellation, insufficient balance, and wallet rejection. Verify the mined transfer, royalty or token output, and transaction status. Keep signing disabled for unfamiliar contracts, unsupported routes, and ambiguous providers.
+
+## Revocable NFT use permissions (new vault builds)
+
+A friend, your everyday wallet, or an app can receive recognition for one ERC-721 and one named right, such as access to a display or a token-gated experience. Use the delegate's wallet address and, for app-specific sharing, the application's agreed address. A zero app scope is intentionally public to all participating apps; apps checking a specific scope also recognize a matching public grant. Revoking an app-scoped grant alone does not cancel a separate public grant.
+
+- Read `nftUseDigest` and sign it locally with the vault's existing quantum key. Submit `setNFTUse` with those exact terms and the proof. Expiration and signing deadline are Unix seconds. Set expiration to zero to revoke the exact scope. Choose explicit nonzero right identifiers agreed with the app; the contract does not interpret these labels. Permissions are public on-chain, not private invitations.
+- Apps authenticate the delegate wallet themselves, verify the vault implementation and collection they trust, and check `hasNFTUse` for the actual action. Recheck for subsequent use instead of caching indefinitely. App support is opt-in. Apps that only check `ownerOf` or another delegation registry do not recognize these permissions automatically.
+- Shares call no app code, confer no transfer or listing authority, and never set an ERC-721 approval. A transfer or token approval invalidates that token's grants. A collection-wide operator approval invalidates the collection's grants, and sharing is unavailable while any collection-wide approval remains active. Returning an NFT to the vault does not restore old grants. These are use permissions for standard ERC-721s, not a guarantee about a collection's external administrator powers or what an app rewards.
+- The existing Base deployments are immutable and do not have these methods. This is a source-level capability for new compatible deployments. It adds no recovery operator, timelock, or change to the existing quantum transaction policy.
+
+See `kerf-marketplace/src/nft-use.ts` for preparation and read helpers. Run `npm --prefix contracts test` with Foundry's `anvil` on PATH for the local custody tests.

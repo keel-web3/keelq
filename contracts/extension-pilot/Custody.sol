@@ -92,6 +92,7 @@ contract Custody is EIP712 {
         ++nonce;
     }
     function _beforeCustodyExit(address token, uint256 id) internal virtual {}
+    function _beforeCustodyApproval(address token, uint256 id) internal virtual {}
 
     function move(address token,uint256 id,address to,bytes32 acknowledgment,uint256 deadline,bytes calldata sig) external guarded {
         if (to==address(0) || to==address(this) || (activeOrder!=0 && token==listedToken && id==listedId)) revert Invalid();
@@ -170,6 +171,7 @@ contract Custody is EIP712 {
         }
         activeOrder=order;
         listedToken=item.token; listedId=item.id;
+        _beforeCustodyApproval(item.token, item.id);
         NFT(item.token).approve(address(market),item.id);
         emit SaleArmed(order,item.token,item.id,acknowledgment);
     }
